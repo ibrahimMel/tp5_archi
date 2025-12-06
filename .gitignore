@@ -1,0 +1,19 @@
+# Maven build output
+**/target/
+
+# IntelliJ / Eclipse / VS Code
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS / misc
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak

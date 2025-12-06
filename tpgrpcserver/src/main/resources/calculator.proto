@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+option java_package = "ma.formations.grpc.stubs";
+
+service CalculatorService {
+  rpc sum(UnaryRequest) returns (UnaryResponse);
+  rpc getOperationStream(ServerStreamRequest) returns (stream ServerStreamResponse);
+  rpc performStream(stream ClientStreamRequest) returns (ClientStreamResponse);
+  rpc fullStream(stream BidirectionalStreamRequest) returns (stream BidirectionalStreamResponse);
+}
+
+message UnaryRequest {
+  double a = 1;
+  double b = 2;
+}
+
+message UnaryResponse {
+  double a = 1;
+  double b = 2;
+  double result = 3;
+}
+
+message ServerStreamRequest {
+  double a = 1;
+  double b = 2;
+}
+
+message ServerStreamResponse {
+  double a = 1;
+  double b = 2;
+  double result = 3;
+  string type = 4;
+}
+
+message ClientStreamRequest {
+  double a = 1;
+}
+
+message ClientStreamResponse {
+  double result = 1;
+  repeated double receivedData = 2;
+}
+
+message BidirectionalStreamRequest {
+  double a = 1;
+}
+
+message BidirectionalStreamResponse {
+  double result = 1;
+}
